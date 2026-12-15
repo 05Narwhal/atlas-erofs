@@ -194,6 +194,8 @@ pub(crate) struct FileData {
     cache: Mutex<Option<Cached>>,
     /// The packed inode, opened when a fragment needs it.
     packed: Mutex<Option<Arc<FileData>>>,
+    /// This is the packed inode itself: its own data must not point into fragments (a loop).
+    is_packed: bool,
 }
 
 impl FileData {
@@ -218,6 +220,7 @@ impl FileData {
             z,
             cache: Mutex::new(None),
             packed: Mutex::new(None),
+            is_packed: false,
         })
     }
 
@@ -403,6 +406,9 @@ impl FileData {
     }
 
     fn packed_inode(&self) -> Result<Arc<FileData>> {
+        if self.is_packed {
+            return Err(other(self.inode.pos, "the packed inode points into itself"));
+        }
         let mut slot = self
             .packed
             .lock()
@@ -415,7 +421,9 @@ impl FileData {
             return Err(other(self.inode.pos, "fragment without a packed inode"));
         }
         let inode = self.inner.inode(sb.packed_nid)?;
-        let p = Arc::new(FileData::new(Arc::clone(&self.inner), inode)?);
+        let mut p = FileData::new(Arc::clone(&self.inner), inode)?;
+        p.is_packed = true;
+        let p = Arc::new(p);
         *slot = Some(Arc::clone(&p));
         Ok(p)
     }

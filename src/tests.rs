@@ -284,3 +284,14 @@ fn a_cluster_larger_than_the_limit_is_an_error_not_an_allocation() {
     // The index of a 4 GiB file does not fit in the image: refused when opened.
     assert!(fs.open(node, Stream::Data).is_err());
 }
+
+/// Found by fuzzing: a packed inode whose own fragments point at the packed inode recursed until
+/// the stack ran out.
+#[test]
+fn a_packed_inode_that_points_into_itself_is_an_error() {
+    let bytes = std::fs::read(fixtures().join("crash-packed-loop.erofs")).unwrap();
+    if let Ok(fs) = mount(bytes) {
+        let mut found = BTreeMap::new();
+        walk(&fs, fs.root(), "", &mut found, true);
+    }
+}
