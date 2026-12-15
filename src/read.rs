@@ -758,6 +758,18 @@ impl Erofs {
 }
 
 impl FileSystem for Erofs {
+    fn capabilities(&self) -> Option<&'static atlas_fs_core::capability::Capabilities> {
+        crate::CAPABILITIES.first()
+    }
+
+    /// The superblock's UUID; `None` when it is all zero (the image was made without one).
+    fn volume_uuid(&self) -> Option<atlas_fs_core::fs::VolumeUuid> {
+        let uuid = self.inner.sb.uuid;
+        uuid.iter()
+            .any(|b| *b != 0)
+            .then_some(atlas_fs_core::fs::VolumeUuid::Uuid(uuid))
+    }
+
     fn info(&self) -> VolumeInfo {
         let sb = &self.inner.sb;
         let mut info = VolumeInfo::new(if sb.name.is_empty() {
