@@ -1,0 +1,2 @@
+# The fixtures are compared byte for byte with what the images hold: never convert their line endings.
+tests/fixtures/** -text
