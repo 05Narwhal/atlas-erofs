@@ -13,7 +13,7 @@ categories = ["filesystem", "parser-implementations"]
 authors = ["Julian A. Loy"]
 
 [dependencies]
-atlas-fs-core = { version = "26.1.1-a", path = "../atlas-fs-core" }
+atlas-fs-core = { version = "26.2.0-a", path = "../atlas-fs-core" }
 # LZ4 blocks (raw LZ4 blocks, no frame). MIT; release 2026-11. The crate atlas-squashfs reads lz4 with.
 lz4_flex = { version = "0.14", default-features = false, features = ["std", "safe-decode", "checked-decode"] }
 # LZMA (MicroLZMA streams are rebuilt into raw LZMA). Apache-2.0; release 2026-11. The crate atlas-squashfs reads lzma with.
