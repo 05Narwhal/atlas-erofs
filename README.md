@@ -7,8 +7,8 @@
 ## Features
 
 - Inodes in the compact (32-byte) and extended (64-byte) forms; block sizes from 512 bytes to 64 KiB.
-- File data stored plain, inline after the inode (tail packing), in chunks (chunk-based files, holes included), or compressed in clusters: **LZ4** (legacy and current), **LZMA** (MicroLZMA), **DEFLATE** and **Zstandard**; the compressed-index forms (compact and legacy), big pfclusters, deduplicated and fragment data.
-- Extended attributes, including the shared ones and the name prefixes.
+- File data stored plain, inline after the inode (tail packing), in chunks (chunk-based files, holes included), or compressed in clusters: **LZ4** (legacy and current), **LZMA** (MicroLZMA), **DEFLATE** and **Zstandard**; the compressed-index forms (compact and legacy), big pclusters, deduplicated and fragment data.
+- Extended attributes, including the shared ones and the built-in name prefixes. The long prefixes an image can define itself are not resolved.
 - Streaming: a file reads from the image on demand; nothing is staged.
 - A feature this crate cannot read is refused by name, never decoded wrongly.
 
@@ -43,6 +43,7 @@ Written from the public EROFS on-disk format documentation and the format of the
 ```toml
 [dependencies]
 atlas-erofs = "26.2.0-a"
+atlas-fs-core = "26.2.0-a"
 ```
 
 Versions follow `26.MAJOR.MINOR-STAGE`: the year, the major and minor version, and a stage letter (`a` alpha, `b` beta, `s` stable). Cargo treats a stage suffix as a pre-release, so name the version exactly as above.

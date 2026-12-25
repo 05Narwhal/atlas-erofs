@@ -8,11 +8,12 @@
 //! inodes of 32 or 64 bytes addressed by number, directories of sorted name
 //! blocks, and file data stored plain, inline after the inode, in chunks, or
 //! compressed in clusters (LZ4, LZMA, DEFLATE or Zstandard). This crate reads
-//! all of those, with extended attributes.
+//! all of those, with extended attributes, through `atlas-fs-core`'s
+//! [`FileSystem`](atlas_fs_core::fs::FileSystem). The guide below covers each topic.
 //!
 //! Every length, offset and count read from the image is validated before use;
 //! the readers return errors and never panic.
-
+#![doc = include_str!("../docs/guide.md")]
 #![forbid(unsafe_code)]
 #![warn(
     clippy::arithmetic_side_effects,
